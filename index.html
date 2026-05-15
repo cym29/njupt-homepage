@@ -1,0 +1,255 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>南京邮电大学 - NJUPT</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Microsoft YaHei', 'PingFang SC', 'Helvetica Neue', sans-serif; color: #333; line-height: 1.6; }
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        /* Navbar */
+        .navbar { position: fixed; top: 0; width: 100%; background: rgba(10,25,60,0.95); backdrop-filter: blur(10px); z-index: 1000; padding: 0 40px; display: flex; align-items: center; justify-content: space-between; height: 64px; box-shadow: 0 2px 20px rgba(0,0,0,0.3); }
+        .nav-logo { display: flex; align-items: center; gap: 12px; }
+        .nav-logo .logo-icon { width: 42px; height: 42px; background: linear-gradient(135deg, #1a6fb5, #0d3b66); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: bold; font-size: 20px; }
+        .nav-logo .logo-text { color: #fff; font-size: 20px; font-weight: 700; letter-spacing: 2px; }
+        .nav-logo .logo-sub { color: #8ab4d6; font-size: 12px; display: block; letter-spacing: 1px; }
+        .nav-links { display: flex; gap: 28px; }
+        .nav-links a { color: #c8daea; font-size: 15px; padding: 8px 0; border-bottom: 2px solid transparent; transition: all 0.3s; }
+        .nav-links a:hover { color: #fff; border-bottom-color: #4da8e8; }
+
+        /* Hero */
+        .hero { height: 100vh; background: linear-gradient(135deg, #0a193c 0%, #0d2f5e 40%, #144272 70%, #1a6fb5 100%); display: flex; align-items: center; justify-content: center; text-align: center; position: relative; overflow: hidden; }
+        .hero::before { content: ''; position: absolute; width: 600px; height: 600px; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 70%); top: -100px; right: -100px; }
+        .hero::after { content: ''; position: absolute; width: 400px; height: 400px; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,0.04) 0%, transparent 70%); bottom: -50px; left: -50px; }
+        .hero-content { position: relative; z-index: 1; }
+        .hero-badge { display: inline-block; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2); color: #b8d8f0; padding: 6px 20px; border-radius: 30px; font-size: 14px; margin-bottom: 24px; letter-spacing: 2px; }
+        .hero h1 { color: #fff; font-size: 56px; font-weight: 800; letter-spacing: 4px; margin-bottom: 12px; text-shadow: 0 4px 30px rgba(0,0,0,0.3); }
+        .hero .en-name { color: #7fadd1; font-size: 22px; letter-spacing: 3px; margin-bottom: 16px; font-weight: 300; }
+        .hero .motto { color: #a0c4de; font-size: 18px; letter-spacing: 6px; margin-bottom: 36px; }
+        .hero-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+        .btn-primary { background: linear-gradient(135deg, #1a6fb5, #2196F3); color: #fff; padding: 14px 36px; border-radius: 30px; font-size: 16px; font-weight: 600; letter-spacing: 1px; transition: all 0.3s; box-shadow: 0 8px 25px rgba(26,111,181,0.4); }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 35px rgba(26,111,181,0.6); }
+        .btn-outline { background: transparent; color: #fff; padding: 14px 36px; border-radius: 30px; font-size: 16px; font-weight: 600; letter-spacing: 1px; border: 2px solid rgba(255,255,255,0.4); transition: all 0.3s; }
+        .btn-outline:hover { border-color: #fff; background: rgba(255,255,255,0.1); }
+        .scroll-hint { position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%); color: rgba(255,255,255,0.5); font-size: 13px; letter-spacing: 2px; animation: bounce 2s infinite; }
+        @keyframes bounce { 0%,100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(-10px); } }
+
+        /* Sections */
+        section { padding: 100px 60px; }
+        .section-header { text-align: center; margin-bottom: 60px; }
+        .section-header h2 { font-size: 36px; font-weight: 700; color: #0a193c; margin-bottom: 8px; }
+        .section-header .divider { width: 60px; height: 4px; background: linear-gradient(135deg, #1a6fb5, #2196F3); margin: 0 auto; border-radius: 2px; }
+        .section-header p { color: #777; margin-top: 12px; font-size: 15px; }
+
+        /* About */
+        .about { background: #f8fafc; }
+        .about-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; max-width: 1200px; margin: 0 auto; }
+        .about-card { background: #fff; padding: 40px 30px; border-radius: 16px; text-align: center; box-shadow: 0 4px 20px rgba(0,0,0,0.06); transition: all 0.3s; border: 1px solid #eef2f7; }
+        .about-card:hover { transform: translateY(-6px); box-shadow: 0 12px 40px rgba(0,0,0,0.1); }
+        .about-card .icon { width: 64px; height: 64px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 28px; }
+        .about-card h3 { font-size: 20px; margin-bottom: 8px; color: #0a193c; }
+        .about-card p { color: #666; font-size: 14px; }
+        .icon-blue { background: #e3f2fd; color: #1a6fb5; }
+        .icon-green { background: #e8f5e9; color: #2e7d32; }
+        .icon-orange { background: #fff3e0; color: #e65100; }
+        .icon-purple { background: #f3e5f5; color: #6a1b9a; }
+
+        /* Programs */
+        .programs { background: #fff; }
+        .program-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px; max-width: 1200px; margin: 0 auto; }
+        .program-card { border-radius: 16px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.08); transition: all 0.3s; border: 1px solid #eef2f7; }
+        .program-card:hover { transform: translateY(-6px); box-shadow: 0 14px 44px rgba(0,0,0,0.12); }
+        .program-card .card-img { height: 180px; display: flex; align-items: center; justify-content: center; font-size: 48px; color: #fff; }
+        .program-card .card-body { padding: 24px; }
+        .program-card h4 { font-size: 18px; color: #0a193c; margin-bottom: 8px; }
+        .program-card p { color: #666; font-size: 14px; line-height: 1.8; }
+        .bg-grad1 { background: linear-gradient(135deg, #1a6fb5, #4da8e8); }
+        .bg-grad2 { background: linear-gradient(135deg, #0d3b66, #1a6fb5); }
+        .bg-grad3 { background: linear-gradient(135deg, #144272, #2c7da0); }
+        .bg-grad4 { background: linear-gradient(135deg, #2c3e7b, #4a6fa5); }
+        .bg-grad5 { background: linear-gradient(135deg, #1b4f72, #2980b9); }
+        .bg-grad6 { background: linear-gradient(135deg, #0a193c, #1a5276); }
+
+        /* Stats */
+        .stats { background: linear-gradient(135deg, #0a193c, #0d2f5e); color: #fff; padding: 80px 60px; }
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 30px; max-width: 1200px; margin: 0 auto; text-align: center; }
+        .stat-item .num { font-size: 48px; font-weight: 800; background: linear-gradient(135deg, #4da8e8, #8bc4f0); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .stat-item .label { font-size: 15px; color: #a0c4de; margin-top: 4px; letter-spacing: 2px; }
+
+        /* News */
+        .news { background: #f8fafc; }
+        .news-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 28px; max-width: 1200px; margin: 0 auto; }
+        .news-card { background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.06); transition: all 0.3s; border: 1px solid #eef2f7; }
+        .news-card:hover { transform: translateY(-4px); box-shadow: 0 12px 36px rgba(0,0,0,0.1); }
+        .news-card .news-date { background: #1a6fb5; color: #fff; padding: 6px 16px; font-size: 13px; display: inline-block; border-radius: 0 0 12px 0; }
+        .news-card .news-body { padding: 24px; }
+        .news-card h4 { font-size: 17px; margin-bottom: 8px; color: #0a193c; }
+        .news-card p { color: #777; font-size: 14px; }
+
+        /* Footer */
+        footer { background: #0a193c; color: #8899aa; padding: 60px; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 40px; max-width: 1200px; margin: 0 auto; }
+        .footer-col h4 { color: #fff; font-size: 17px; margin-bottom: 16px; }
+        .footer-col p, .footer-col li { font-size: 14px; margin-bottom: 8px; }
+        .footer-bottom { text-align: center; padding-top: 40px; margin-top: 40px; border-top: 1px solid rgba(255,255,255,0.1); font-size: 13px; color: #667788; max-width: 1200px; margin-left: auto; margin-right: auto; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .navbar { padding: 0 20px; }
+            .nav-links { display: none; }
+            .hero h1 { font-size: 32px; }
+            .hero .en-name { font-size: 16px; }
+            section { padding: 60px 24px; }
+            .section-header h2 { font-size: 26px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-logo">
+            <div class="logo-icon">邮</div>
+            <div>
+                <span class="logo-text">南京邮电大学</span>
+                <span class="logo-sub">NJUPT · Since 1942</span>
+            </div>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#home">首页</a></li>
+            <li><a href="#about">学校概况</a></li>
+            <li><a href="#programs">院系学科</a></li>
+            <li><a href="#research">科学研究</a></li>
+            <li><a href="#news">新闻资讯</a></li>
+            <li><a href="#contact">联系我们</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-badge">双一流 · 111计划 · 卓越工程师</div>
+            <h1>南京邮电大学</h1>
+            <p class="en-name">Nanjing University of Posts and Telecommunications</p>
+            <p class="motto">厚德 · 弘毅 · 求是 · 笃行</p>
+            <div class="hero-buttons">
+                <a href="#about" class="btn-primary">了解南邮</a>
+                <a href="#programs" class="btn-outline">院系导航</a>
+            </div>
+        </div>
+        <div class="scroll-hint">▼ 向下探索</div>
+    </section>
+
+    <!-- About -->
+    <section class="about" id="about">
+        <div class="section-header">
+            <h2>学校概况</h2>
+            <div class="divider"></div>
+            <p>信息报国，邮你邮我</p>
+        </div>
+        <div class="about-grid">
+            <div class="about-card">
+                <div class="icon icon-blue">🎓</div>
+                <h3>办学历史</h3>
+                <p>始建于1942年，是我党、我军早期系统培养通信人才的学校之一，1958年本科办学，素有"华夏IT英才的摇篮"之誉。</p>
+            </div>
+            <div class="about-card">
+                <div class="icon icon-green">🏛️</div>
+                <h3>双一流建设</h3>
+                <p>国家"双一流"建设高校，江苏高水平大学建设高峰计划A类建设高校，电子信息特色鲜明。</p>
+            </div>
+            <div class="about-card">
+                <div class="icon icon-orange">🔬</div>
+                <h3>科研实力</h3>
+                <p>拥有国家重点实验室、国家工程研究中心等多个国家级科研平台，信息与通信工程学科优势突出。</p>
+            </div>
+            <div class="about-card">
+                <div class="icon icon-purple">🌍</div>
+                <h3>国际交流</h3>
+                <p>与全球50多个国家和地区的高校及科研机构建立合作关系，积极推进国际化办学。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="stats">
+        <div class="stats-grid">
+            <div class="stat-item"><div class="num">80+</div><div class="label">本科专业</div></div>
+            <div class="stat-item"><div class="num">30,000+</div><div class="label">在校学生</div></div>
+            <div class="stat-item"><div class="num">2,600+</div><div class="label">教职工</div></div>
+            <div class="stat-item"><div class="num">4</div><div class="label">校区分布</div></div>
+        </div>
+    </section>
+
+    <!-- Programs -->
+    <section class="programs" id="programs">
+        <div class="section-header">
+            <h2>院系学科</h2>
+            <div class="divider"></div>
+            <p>以信息学科为特色，多学科协调发展</p>
+        </div>
+        <div class="program-grid">
+            <div class="program-card"><div class="card-img bg-grad1">📡</div><div class="card-body"><h4>通信与信息工程学院</h4><p>信息与通信工程入选国家"双一流"建设学科，拥有国家重点实验室。</p></div></div>
+            <div class="program-card"><div class="card-img bg-grad2">💻</div><div class="card-body"><h4>计算机学院</h4><p>计算机科学进入ESI全球排名前1‰，人工智能、大数据方向实力雄厚。</p></div></div>
+            <div class="program-card"><div class="card-img bg-grad3">⚡</div><div class="card-body"><h4>电子与光学工程学院</h4><p>电子科学与技术为江苏省优势学科，光电子技术特色鲜明。</p></div></div>
+            <div class="program-card"><div class="card-img bg-grad4">🔐</div><div class="card-body"><h4>网络安全学院</h4><p>首批一流网络安全学院建设示范项目，网络空间安全学科实力领先。</p></div></div>
+            <div class="program-card"><div class="card-img bg-grad5">🤖</div><div class="card-body"><h4>自动化学院·人工智能学院</h4><p>控制科学与工程、人工智能等领域研究深入，产学研结合紧密。</p></div></div>
+            <div class="program-card"><div class="card-img bg-grad6">📊</div><div class="card-body"><h4>管理学院</h4><p>管理科学与工程、工商管理等学科特色发展，培养复合型管理人才。</p></div></div>
+        </div>
+    </section>
+
+    <!-- News -->
+    <section class="news" id="news">
+        <div class="section-header">
+            <h2>新闻资讯</h2>
+            <div class="divider"></div>
+            <p>聚焦南邮，了解最新动态</p>
+        </div>
+        <div class="news-grid">
+            <div class="news-card"><span class="news-date">2026-05-12</span><div class="news-body"><h4>我校在第六届全球校园人工智能算法精英大赛中荣获多项大奖</h4><p>南邮学子在算法创新、工程应用等多个赛道取得优异成绩…</p></div></div>
+            <div class="news-card"><span class="news-date">2026-05-08</span><div class="news-body"><h4>南京邮电大学与华为签署战略合作协议</h4><p>双方将在5G/6G通信、人工智能、人才培养等领域深化合作…</p></div></div>
+            <div class="news-card"><span class="news-date">2026-04-28</span><div class="news-body"><h4>我校获批国家自然科学基金重大项目</h4><p>通信与信息工程学院牵头申报的重大项目成功获批，经费超千万…</p></div></div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>南京邮电大学</h4>
+                <p>Nanjing University of Posts and Telecommunications</p>
+                <p>国家"双一流"建设高校</p>
+            </div>
+            <div class="footer-col">
+                <h4>联系方式</h4>
+                <p>📧 xiaoban@njupt.edu.cn</p>
+                <p>📞 025-85866888</p>
+                <p>📍 南京市栖霞区文苑路9号</p>
+            </div>
+            <div class="footer-col">
+                <h4>快速链接</h4>
+                <ul>
+                    <li>本科招生网</li>
+                    <li>研究生院</li>
+                    <li>图书馆</li>
+                    <li>校园邮箱</li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>官方平台</h4>
+                <ul>
+                    <li>官方微信</li>
+                    <li>官方微博</li>
+                    <li>抖音号</li>
+                    <li>B站账号</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">© 2026 南京邮电大学 版权所有 | 苏ICP备XXXXXXXX号 | 南京市栖霞区文苑路9号</div>
+    </footer>
+
+</body>
+</html>
